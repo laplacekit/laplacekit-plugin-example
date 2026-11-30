@@ -58,5 +58,5 @@ def last_layers(n: int) -> Subset:
     return subset
 
 
-plugin = lk.Plugin(supports=">=0.1a0,<0.2")
+plugin = lk.Plugin(supports=">=1.0,<2")
 """The record behind the `laplacekit.plugins` entry point."""
