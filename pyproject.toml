@@ -20,6 +20,7 @@ dev = [
   "ruff>=0.14",
   "ty>=0.0.104",
   "import-linter>=2.1",
+  "scikit-learn>=1.5",
 ]
 
 [tool.ruff]
