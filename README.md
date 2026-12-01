@@ -43,8 +43,9 @@ laplacekit_example = "laplacekit_example:plugin"
    and `authors`. Rewrite this `README.md` for your users, since it becomes the
    PyPI page. In `LICENSE`, add a copyright line with your name and the year,
    and keep the template's line: the MIT license asks for it in code that keeps
-   parts of the template. Under another license, keep the template's notice
-   for those parts, and set `license` to match.
+   parts of the template. Under another license, keep the template's whole
+   MIT text, copyright line and permission notice, for those parts, and set
+   `license` to match.
 
 The docs page [Publishing](https://laplacekit.org/plugins/publishing) covers
 the rest, up to `uv publish`.
