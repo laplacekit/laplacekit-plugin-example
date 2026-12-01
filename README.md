@@ -41,8 +41,10 @@ laplacekit_example = "laplacekit_example:plugin"
 3. Replace `last_layers` with your own code and tests.
 4. Make the metadata yours. In `pyproject.toml`, set `version`, `description`
    and `authors`. Rewrite this `README.md` for your users, since it becomes the
-   PyPI page. Put your name and the year in `LICENSE`, or replace it with the
-   text of the license you chose, and set `license` to match.
+   PyPI page. In `LICENSE`, add a copyright line with your name and the year,
+   and keep the template's line: the MIT license asks for it in code that keeps
+   parts of the template. Under another license, keep the template's notice
+   for those parts, and set `license` to match.
 
 The docs page [Publishing](https://laplacekit.org/plugins/publishing) covers
 the rest, up to `uv publish`.
