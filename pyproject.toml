@@ -2,8 +2,10 @@
 name = "laplacekit-example"
 version = "1.0.0"
 description = "The docs' example plugin: the last n layers as a subset"
+readme = "README.md"
 authors = [{ name = "Agustinus Kristiadi", email = "agustinus@kristia.de" }]
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["laplacekit>=1.0,<2"]
 
@@ -43,13 +45,21 @@ root_packages = ["laplacekit_example", "laplacekit"]
 name = "laplacekit_example imports only the public laplacekit API"
 type = "forbidden"
 source_modules = ["laplacekit_example"]
-forbidden_modules = ["laplacekit.core.*"]
+# `laplacekit` and `laplacekit.core` are public; every other module of laplacekit is not.
+forbidden_modules = ["laplacekit.*", "laplacekit.core.*"]
+ignore_imports = [
+  "laplacekit_example -> laplacekit.core",
+  "laplacekit_example.** -> laplacekit.core",
+]
+unmatched_ignore_imports_alerting = "none"  # a package may use only one of the two
 allow_indirect_imports = true
 
 [tool.pytest.ini_options]
 filterwarnings = [
-  # torch calls torch.jit.script inside its own forward-mode AD, which warns on Python 3.14+.
+  # torch calls torch.jit.script inside its own forward-mode AD. It warns that this is not
+  # supported on Python 3.14+, and that it is deprecated on older Pythons.
   "ignore:`torch.jit.script` is not supported:FutureWarning:torch.jit._script",
+  "ignore:`torch.jit.script` is deprecated:FutureWarning:torch.jit._script",
 ]
 
 # VS Code's Pylance reads this: a class that misses a protocol method is marked in red.

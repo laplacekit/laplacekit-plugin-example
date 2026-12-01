@@ -10,7 +10,7 @@ from laplacekit_example import last_layers
 post = lk.laplace(model, data, likelihood=lk.Categorical(), subset=last_layers(2))
 ```
 
-The docs page [Your first plugin](https://laplacekit.com/plugins/first.html)
+The docs page [Your first plugin](https://laplacekit.org/plugins/first)
 explains the code.
 
 ## Layout
@@ -39,6 +39,13 @@ laplacekit_example = "laplacekit_example:plugin"
    `laplacekit_example` becomes `laplacekit_<name>`, in `pyproject.toml`, the
    `src/` folder and the tests.
 3. Replace `last_layers` with your own code and tests.
+4. Make the metadata yours. In `pyproject.toml`, set `version`, `description`
+   and `authors`. Rewrite this `README.md` for your users, since it becomes the
+   PyPI page. Put your name and the year in `LICENSE`, or replace it with the
+   text of the license you chose, and set `license` to match.
+
+The docs page [Publishing](https://laplacekit.org/plugins/publishing) covers
+the rest, up to `uv publish`.
 
 ## Develop
 
